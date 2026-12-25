@@ -5,11 +5,11 @@ import (
 )
 
 type Task struct{
-	ID 			int
-	Description string
-	Status 		string
-	CreatedAt	time.Time
-	UpdatedAt	time.Time
+	ID 			int 	  `json:"id"`
+	Description string 	  `json:"description"`
+	Status 		string 	  `json:"status"`
+	CreatedAt	time.Time `json:"createdat"`
+	UpdatedAt	time.Time `json:"updatedat"`
 }
 
 func (t *Task) Add(description string, id int){

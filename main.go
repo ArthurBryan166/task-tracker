@@ -6,10 +6,12 @@ import (
 )
 
 func main(){
+	
 	args := os.Args
 
 	switch args[1]{
 	case "add":
+
 	case "update":
 	case "delete":
 	case "mark-in-progress":
