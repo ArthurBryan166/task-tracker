@@ -1,6 +1,8 @@
 package models
 
-import "time"
+import (
+	"time"
+)
 
 type Task struct{
 	ID 			int
@@ -10,8 +12,8 @@ type Task struct{
 	UpdatedAt	time.Time
 }
 
-func (t *Task) Add(description string){
-	// falta o ID
+func (t *Task) Add(description string, id int){
+	t.ID = id
 	t.Description = description
 	t.Status = "todo"
 	t.CreatedAt = time.Now()
