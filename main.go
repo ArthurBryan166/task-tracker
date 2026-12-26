@@ -1,17 +1,35 @@
 package main
 
 import (
+	"encoding/json"
 	"log"
 	"os"
+
+	"github.com/ArthurBryan166/task-tracker/internal/models"
+	"github.com/ArthurBryan166/task-tracker/internal/services"
 )
 
 func main(){
-	
+	file, err := os.ReadFile("tasks.json")
+	if err != nil{
+		log.Fatalln(err)
+	}
+
+	var tasks []models.Task
+
+	err = json.Unmarshal(file, &tasks)
+	if err != nil{
+		log.Fatalln(err)
+	}
+
 	args := os.Args
 
 	switch args[1]{
 	case "add":
+		var newTask models.Task
 
+		newTask.Add(os.Args[2], services.LastID(tasks)+1)
+		tasks = append(tasks, newTask)
 	case "update":
 	case "delete":
 	case "mark-in-progress":
